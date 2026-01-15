@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaviArgan® - Creme Anti-Idade de Argão-Caviar-Retinol</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #2c2c2c;
+            overflow-x: hidden;
+            cursor: pointer;
+        }
+
+        /* Clickable overlay for entire page */
+        .page-wrapper {
+            position: relative;
+        }
+
+        .click-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 9999;
+            cursor: pointer;
+        }
+
+        /* Hero Section com identidade visual original */
+        .hero {
+            background: linear-gradient(180deg, #fff5e6 0%, #ffffff 100%);
+            padding: 60px 20px 80px;
+            text-align: center;
+            position: relative;
+        }
+
+        .discount-banner {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.4);
+        }
+
+        .logo {
+            font-size: 2.5em;
+            color: #c49b63;
+            font-weight: bold;
+            margin: 30px 0 20px;
+            font-style: italic;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 2.8em;
+            color: #2c2c2c;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: #c49b63;
+            display: block;
+            font-size: 0.6em;
+            margin-top: 10px;
+        }
+
+        .benefits-list {
+            max-width: 600px;
+            margin: 30px auto;
+            text-align: left;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .benefits-list li {
+            padding: 10px 0;
+            font-size: 1.1em;
+            color: #2c2c2c;
+            list-style: none;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .benefits-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #c49b63;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #c49b63 0%, #d4a574 100%);
+            color: white;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(196,155,99,0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 20px 0;
+            position: relative;
+            z-index: 10000;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(196,155,99,0.6);
+        }
+
+        .cta-arrow {
+            display: inline-block;
+            margin-left: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover .cta-arrow {
+            transform: translateX(5px);
+        }
+
+        /* Trust Indicators */
+        .trust-bar {
+            background: #f8f9fa;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .trust-items {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .trust-item {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        /* Testimonial destacado */
+        .featured-testimonial {
+            background: #fff5e6;
+            padding: 60px 20px;
+        }
+
+        .testimonial-box {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .testimonial-box:before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            font-size: 100px;
+            color: #c49b63;
+            opacity: 0.3;
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .verified-badge {
+            display: inline-block;
+            background: #4caf50;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-left: 10px;
+        }
+
+        /* Benefits Grid */
+        .benefits-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #2c2c2c;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3em;
+            color: #c49b63;
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+
+        .product-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin: 60px 0;
+        }
+
+        .product-image {
+            text-align: center;
+        }
+
+        .product-image img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .product-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .product-details ul {
+            list-style: none;
+            font-size: 1.1em;
+        }
+
+        .product-details li {
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .product-details li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #c49b63;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 80px 20px;
+            background: linear-gradient(180deg, #fff5e6 0%, #ffffff 100%);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 3px solid #f0f0f0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: #c49b63;
+        }
+
+        .best-value {
+            border-color: #c49b63;
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(196,155,99,0.3);
+        }
+
+        .badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #c49b63 0%, #d4a574 100%);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            box-shadow: 0 5px 15px rgba(196,155,99,0.4);
+        }
+
+        .package-title {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #2c2c2c;
+        }
+
+        .price-old {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .price-new {
+            font-size: 3.5em;
+            color: #c49b63;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .price-per-jar {
+            color: #666;
+            font-size: 1.1em;
+            margin: 10px 0;
+        }
+
+        .shipping-info {
+            background: #f0f9ff;
+            padding: 10px;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: #0066cc;
+            font-weight: bold;
+        }
+
+        .product-visual img {
+            width: 120px;
+            height: auto;
+            margin: 20px auto;
+            display: block;
+        }
+
+        /* Guarantee Section */
+        .guarantee-section {
+            padding: 80px 20px;
+            background: white;
+            text-align: center;
+        }
+
+        .guarantee-seal {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5em;
+            box-shadow: 0 10px 40px rgba(76,175,80,0.4);
+            margin: 30px 0;
+        }
+
+        .guarantee-seal span {
+            font-size: 2em;
+        }
+
+        /* Social Proof */
+        .social-proof {
+            padding: 60px 20px;
+            background: #f8f9fa;
+        }
+
+        .reviews-summary {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .rating-display {
+            font-size: 4em;
+            color: #c49b63;
+            font-weight: bold;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .review-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c2c2c;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-disclaimer {
+            font-size: 0.85em;
+            color: #999;
+            max-width: 800px;
+            margin: 20px auto;
+            line-height: 1.8;
+        }
+
+        /* Floating CTA */
+        .floating-cta {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 10000;
+            animation: pulse-float 2s infinite;
+        }
+
+        @keyframes pulse-float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.05); }
+        }
+
+        .floating-cta .cta-button {
+            font-size: 1.1em;
+            padding: 15px 35px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2em; }
+            .section-title { font-size: 1.8em; }
+            .product-showcase { 
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .best-value { transform: scale(1); }
+            .trust-items { gap: 20px; }
+        }
+
+        /* Urgency Timer */
+        .urgency-bar {
+            background: #ff5252;
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .timer {
+            font-size: 1.3em;
+            margin: 10px 0;
+        }
+
+        /* Click indicator */
+        .click-indicator {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(196,155,99,0.95);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            z-index: 10001;
+            animation: bounce-indicator 2s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes bounce-indicator {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper" onclick="window.location.href='https://e-caviargan.com/#aff=Tandisa'">
+        
+        <!-- Urgency Bar -->
+        <div class="urgency-bar">
+            <span id="urgencyText">⚡ OFERTA ESPECIAL TERMINA EM BREVE! ⚡</span>
+            <div class="timer" id="timerText">⏰ Desconto de até 72% aplicado nesta página!</div>
+        </div>
+
+        <!-- Discount Banner -->
+        <div class="discount-banner" id="discountText">
+            SEU DESCONTO DE ATÉ 72% FOI APLICADO
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="container">
+                <div class="logo">CaviArgan®</div>
+                <h1 id="heroTitle">
+                    O Único Creme de Argão-Caviar-Retinol da Terra
+                    <span id="heroSubtitle">Melhore a aparência de linhas finas</span>
+                </h1>
+
+                <ul class="benefits-list" id="benefitsList">
+                    <li data-translate="benefit1">PODE AUMENTAR A PRODUÇÃO DE COLÁGENO</li>
+                    <li data-translate="benefit2">PODE PROTEGER CONTRA O AMBIENTE</li>
+                    <li data-translate="benefit3">PODE EQUILIBRAR A HIDRATAÇÃO PERFEITA</li>
+                    <li data-translate="benefit4">PODE RESTAURAR A ELASTICIDADE</li>
+                    <li data-translate="benefit5">RICO EM ANTIOXIDANTES</li>
+                </ul>
+
+                <a href="https://e-caviargan.com/#aff=Tandisa" class="cta-button" onclick="event.stopPropagation()">
+                    <span id="ctaText">EXPERIMENTE CAVIARGAN AGORA</span> <span class="cta-arrow">→</span>
+                </a>
+
+                <p style="margin-top: 20px; color: #666;" id="noSubscription">
+                    Esta é uma compra única. Isso não é uma assinatura.
+                </p>
+            </div>
+        </div>
+
+        <!-- Trust Bar -->
+        <div class="trust-bar">
+            <div class="trust-items">
+                <div class="trust-item" data-translate="trust1">✓ Fabricado nos EUA</div>
+                <div class="trust-item" data-translate="trust2">✓ Classificação A+ BBB</div>
+                <div class="trust-item" data-translate="trust3">✓ Mais de 10.000 avaliações</div>
+                <div class="trust-item" data-translate="trust4">✓ Garantia de 1 ano</div>
+                <div class="trust-item" data-translate="trust5">✓ Cruelty-Free</div>
+            </div>
+        </div>
+
+        <!-- Featured Testimonial -->
+        <div class="featured-testimonial">
+            <div class="container">
+                <div class="testimonial-box">
+                    <div class="stars">★★★★★</div>
+                    <h3>Ruth P. <span class="verified-badge" data-translate="verified">✓ Compradora Verificada</span></h3>
+                    <h4 style="color: #c49b63; margin: 15px 0;" data-translate="testimonialTitle">Produto MARAVILHOSO com resultados rápidos!!</h4>
+                    <p style="font-size: 1.1em; line-height: 1.8; color: #555;" data-translate="testimonialText">
+                        "O quão bem este creme CaviArgan funciona me surpreendeu. É uma fórmula simples que realmente FUNCIONA, e não é tão ressecante quanto alguns outros produtos podem ser às vezes. Também é extremamente concentrado, então um pouco vai muito, muito, muito longe. Definitivamente uma usuária vitalícia! 💯💯❤️"
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Benefits -->
+        <div class="benefits-section">
+            <div class="container">
+                <h2 class="section-title" data-translate="needsTitle">Suas Necessidades de Beleza</h2>
+                <p class="section-subtitle" data-translate="needsSubtitle">Combinadas em um Único Produto</p>
+
+                <div class="product-showcase">
+                    <div class="product-image">
+                        <img src="https://e-caviargan.com/images/package_prod1-2.png" alt="CaviArgan Cream Product" loading="lazy">
+                    </div>
+                    <div class="product-details">
+                        <h3 style="font-size: 1.8em; margin-bottom: 30px; color: #2c2c2c;" data-translate="canHandle">
+                            O creme CaviArgan pode cuidar de tudo:
+                        </h3>
+                        <ul>
+                            <li data-translate="wrinkles">Rugas</li>
+                            <li data-translate="darkCircles">Olheiras</li>
+                            <li data-translate="neckLines">Linhas no Pescoço</li>
+                            <li data-translate="ageSpots">Manchas de Idade</li>
+                            <li data-translate="dryness">Ressecamento</li>
+                            <li data-translate="crepeySkin">Pele Crepey</li>
+                        </ul>
+                        <p style="margin-top: 30px; font-size: 1.2em; color: #c49b63; font-weight: bold;" data-translate="andMore">
+                            ... e muito mais!
+                        </p>
+                    </div>
+                </div>
+
+                <a href="https://e-caviargan.com/#aff=Tandisa" class="cta-button" style="display: block; max-width: 400px; margin: 40px auto;" onclick="event.stopPropagation()">
+                    <span id="ctaText2">EXPERIMENTE CAVIARGAN AGORA</span> <span class="cta-arrow">→</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Pricing Section -->
+        <div class="pricing-section">
+            <div class="container">
+                <h2 class="section-title" data-translate="choosePackage">Escolha Seu Pacote</h2>
+
+                <div class="pricing-grid">
+                    <!-- Package 1 -->
+                    <div class="pricing-card">
+                        <div class="badge" style="background: #999;" data-translate="basic">BÁSICO</div>
+                        <h3 class="package-title" data-translate="jar1">1 Pote</h3>
+                        <div class="price-old">$105</div>
+                        <div class="price-new">$50</div>
+                        <div class="price-per-jar">$60 /<span data-translate="perJar">Pote</span></div>
+                        <div class="shipping-info">+ $10 <span data-translate="shipping">envio</span></div>
+                        <div class="product-visual">
+                            <img src="https://e-caviargan.com/images/cavi-1.png" alt="1 Jar CaviArgan" loading="lazy">
+                        </div>
+                        <p style="margin: 20px 0; color: #666;">TOTAL: <span style="text-decoration: line-through;">$105</span> <strong style="color: #c49b63; font-size: 1.3em;">$60</strong></p>
+                        <a href="https://e-caviargan.com/#aff=Tandisa" class="cta-button" style="width: 100%; font-size: 1em;" onclick="event.stopPropagation()">
+                            <span data-translate="buy1">COMPRAR 1 POTE</span>
+                        </a>
+                    </div>
+
+                    <!-- Package 2 - Most Popular -->
+                    <div class="pricing-card best-value">
+                        <div class="badge"><span data-translate="popular">🔥 MAIS POPULAR</span></div>
+                        <h3 class="package-title" data-translate="jar3">3 Potes</h3>
+                        <div class="price-old">$315</div>
+                        <div class="price-new">$99</div>
+                        <div class="price-per-jar">$33 /<span data-translate="perJar">Pote</span></div>
+                        <div class="shipping-info" style="background: #4caf50; color: white;">✓ <span data-translate="freeShipping">Envio GRÁTIS</span></div>
+                        <div class="product-visual">
+                            <img src="https://e-caviargan.com/images/cavi-3.png" alt="3 Jars CaviArgan" loading="lazy">
+                        </div>
+                        <p style="margin: 20px 0; color: #666;">TOTAL: <span style="text-decoration: line-through;">$315</span> <strong style="color: #c49b63; font-size: 1.3em;">$99</strong></p>
+                        <a href="https://e-caviargan.com/#aff=Tandisa" class="cta-button" style="width: 100%; font-size: 1em;" onclick="event.stopPropagation()">
+                            <span data-translate="buy3">COMPRAR 3 POTES</span>
+                        </a>
+                    </div>
+
+                    <!-- Package 3 - Best Value -->
+                    <div class="pricing-card">
+                        <div class="badge" style="background: #4caf50;" data-translate="bestValue">MELHOR VALOR!</div>
+                        <h3 class="package-title" data-translate="jar6">6 Potes</h3>
+                        <div class="price-old">$630</div>
+                        <div class="price-new">$149</div>
+                        <div class="price-per-jar">$24.83 /<span data-translate="perJar">Pote</span></div>
+                        <div class="shipping-info" style="background: #4caf50; color: white;">✓ <span data-translate="freeShipping">Envio GRÁTIS</span></div>
+                        <div class="product-visual">
+                            <img src="https://e-caviargan.com/images/cavi-6.png" alt="6 Jars CaviArgan" loading="lazy">
+                        </div>
+                        <p style="margin: 20px 0; color: #666;">TOTAL: <span style="text-decoration: line-through;">$630</span> <strong style="color: #c49b63; font-size: 1.3em;">$149</strong></p>
+                        <a href="https://e-caviargan.com/#aff=Tandisa" class="cta-button" style="width: 100%; font-size: 1em;" onclick="event.stopPropagation()">
+                            <span data-translate="buy6">COMPRAR 6 POTES</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guarantee Section -->
+        <div class="guarantee-section">
+            <div class="container">
+                <div class="guarantee-seal">
+                    <div data-translate="guarantee">GARANTIA</div>
+                    <span>1 <span data-translate="year">ANO</span></span>
+                </div>
+                <h2 class="section-title" data-translate="moneyBack">Garantia Incondicional de Devolução do Dinheiro</h2>
+                <p style="font-size: 1.2em; max-width: 700px; margin: 30px auto; line-height: 1.8;" data-translate="guaranteeText">
+                    Ame o CaviArgan ou receba seu dinheiro de volta com nossa garantia de 1 ano. 
+                    Se você não estiver encantada com os resultados, pode obter um reembolso total - 
+                    <strong>mesmo se tiver usado o pote inteiro!</strong>
+                </p>
+                <a href="https://e-caviargan.com/#aff=Tandisa" class="cta-button" onclick="event.stopPropagation()">
+                    <span id="ctaText3">EXPERIMENTE CAVIARGAN AGORA</span> <span class="cta-arrow">→</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Social Proof -->
+        <div class="social-proof">
+            <div class="container">
+                <div class="reviews-summary">
+                    <div class="rating-display">4.9</div>
+                    <div class="stars" style="font-size: 2em;">★★★★★</div>
+                    <p style="font-size: 1.2em; color: #666;" data-translate="basedOn">Baseado em mais de 10.000 avaliações</p>
+                </div>
+
+                <h2 class="section-title" data-translate="reviewsTitle">Avaliações de Clientes Verificados</h2>
+
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <strong>Stefanie</strong>
+                            <span class="verified-badge" data-translate="verified">✓ Verificada</span>
+                        </div>
+                        <div class="stars">★★★★★</div>
+                        <p data-translate="review1">"Minha mãe ficou absolutamente ENCANTADA quando dei meu pote de CaviArgan para ela! As amigas perguntaram se ela fez cirurgia plástica porque parecia 10 anos mais jovem!"</p>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-header">
+                            <strong>Amanda</strong>
+                            <span class="verified-badge" data-translate="verified">✓ Verificada</span>
+                        </div>
+                        <div class="stars">★★★★★</div>
+                        <p data-translate="review2">"Adoro estes produtos desde a primeira vez que usei, realmente ajuda com anti-envelhecimento. E não tem sensação pesada após aplicar."</p>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-header">
+                            <strong>Miranda</strong>
+                            <span class="verified-badge" data-translate="verified">✓ Verificada</span>
+                        </div>
+                        <div class="stars">★★★★★</div>
+                        <p data-translate="review3">"Me sinto uma estrela de cinema de Hollywood toda vez que aplico este creme. O pote e a embalagem são elegantes, mas o creme em si é luxuoso."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Click Indicator -->
+        <div class="click-indicator" id="clickIndicator">
+            👆 <span data-translate="clickAnywhere">Toque em qualquer lugar para comprar!</span>
+        </div>
+
+        <!-- Floating CTA -->
+        <div class="floating-cta">
+            <a href="https://e-caviargan.com/#aff=Tandisa" class="cta-button" onclick="event.stopPropagation()">
+                🛒 <span data-translate="floatingCta">GARANTIR OFERTA</span>
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="logo" style="color: #c49b63;">CaviArgan®</div>
+                <p style="margin: 20px 0;">&copy; 2026 CaviArgan. <span data-translate="allRights">Todos os Direitos Reservados</span>.</p>
+                
+                <div class="footer-disclaimer">
+                    <p><strong data-translate="disclaimer">Aviso Legal:</strong></p>
+                    <p data-translate="affiliateDisclaimer">Esta é uma página promocional de afiliado. Ao clicar nos links de compra, posso receber uma comissão sem custo adicional para você. O ClickBank é o varejista deste produto.</p>
+                    <p style="margin-top: 15px;" data-translate="fdaDisclaimer">As declarações neste site não foram avaliadas pela Food and Drug Administration. Os produtos não se destinam a diagnosticar, tratar, curar ou prevenir qualquer doença. Se estiver grávida, amamentando, tomando medicamentos ou tiver uma condição médica, consulte seu médico antes de usar nossos produtos.</p>
+                    <p style="margin-top: 15px;" data-translate="resultsDisclaimer">Os depoimentos e exemplos encontrados nesta página são resultados que foram encaminhados para nós por usuários dos produtos CaviArgan e não se destinam a representar ou garantir que qualquer pessoa alcançará os mesmos resultados ou resultados semelhantes.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Multi-language support with auto-detection
+        const translations = {
+            pt: {
+                urgencyText: "⚡ OFERTA ESPECIAL TERMINA EM BREVE! ⚡",
+                timerText: "⏰ Desconto de até 72% aplicado nesta página!",
+                discountText: "SEU DESCONTO DE ATÉ 72% FOI APLICADO",
+                ctaText: "EXPERIMENTE CAVIARGAN AGORA",
+                clickAnywhere: "Toque em qualquer lugar para comprar!",
+                benefit1: "PODE AUMENTAR A PRODUÇÃO DE COLÁGENO",
+                benefit2: "PODE PROTEGER CONTRA O AMBIENTE",
+                benefit3: "PODE EQUILIBRAR A HIDRATAÇÃO PERFEITA",
+                benefit4: "PODE RESTAURAR A ELASTICIDADE",
+                benefit5: "RICO EM ANTIOXIDANTES",
+                noSubscription: "Esta é uma compra única. Isso não é uma assinatura.",
+                trust1: "✓ Fabricado nos EUA",
+                trust2: "✓ Classificação A+ BBB",
+                trust3: "✓ Mais de 10.000 avaliações",
+                trust4: "✓ Garantia de 1 ano",
+                trust5: "✓ Cruelty-Free",
+                verified: "✓ Compradora Verificada",
+                testimonialTitle: "Produto MARAVILHOSO com resultados rápidos!!",
+                needsTitle: "Suas Necessidades de Beleza",
+                needsSubtitle: "Combinadas em um Único Produto",
+                canHandle: "O creme CaviArgan pode cuidar de tudo:",
+                wrinkles: "Rugas",
+                darkCircles: "Olheiras",
+                neckLines: "Linhas no Pescoço",
+                ageSpots: "Manchas de Idade",
+                dryness: "Ressecamento",
+                crepeySkin: "Pele Crepey",
+                andMore: "... e muito mais!",
+                choosePackage: "Escolha Seu Pacote",
+                basic: "BÁSICO",
+                popular: "🔥 MAIS POPULAR",
+                bestValue: "MELHOR VALOR!",
+                jar1: "1 Pote",
+                jar3: "3 Potes",
+                jar6: "6 Potes",
+                perJar: "Pote",
+                shipping: "envio",
+                freeShipping: "Envio GRÁTIS",
+                buy1: "COMPRAR 1 POTE",
+                buy3: "COMPRAR 3 POTES",
+                buy6: "COMPRAR 6 POTES",
+                guarantee: "GARANTIA",
+                year: "ANO",
+                moneyBack: "Garantia Incondicional de Devolução do Dinheiro",
+                basedOn: "Baseado em mais de 10.000 avaliações",
+                reviewsTitle: "Avaliações de Clientes Verificados",
+                floatingCta: "GARANTIR OFERTA",
+                allRights: "Todos os Direitos Reservados",
+                disclaimer: "Aviso Legal:"
+            },
+            en: {
+                urgencyText: "⚡ SPECIAL OFFER ENDS SOON! ⚡",
+                timerText: "⏰ Up to 72% discount applied on this page!",
+                discountText: "YOUR DISCOUNT UP TO 72% OFF HAS BEEN APPLIED",
+                ctaText: "TRY CAVIARGAN NOW",
+                clickAnywhere: "Click anywhere to buy!",
+                benefit1: "CAN BOOST COLLAGEN PRODUCTION",
+                benefit2: "CAN PROTECT AGAINST THE ENVIRONMENT",
+                benefit3: "CAN PERFECT MOISTURE BALANCE",
+                benefit4: "CAN RESTORE ELASTICITY",
+                benefit5: "RICH IN ANTIOXIDANTS",
+                noSubscription: "This is a one-time order. This is not a subscription.",
+                trust1: "✓ Made in USA",
+                trust2: "✓ A+ BBB Rating",
+                trust3: "✓ Over 10,000 Reviews",
+                trust4: "✓ 1 Year Guarantee",
+                trust5: "✓ Cruelty-Free",
+                verified: "✓ Verified Buyer",
+                testimonialTitle: "WONDERFUL product with fast results!!",
+                needsTitle: "Your Beauty Needs",
+                needsSubtitle: "Combined Into A Single Product",
+                canHandle: "CaviArgan cream can handle it all:",
+                wrinkles: "Wrinkles",
+                darkCircles: "Dark Circles",
+                neckLines: "Neck Lines",
+                ageSpots: "Age Spots",
+                dryness: "Dryness",
+                crepeySkin: "Crepey Skin",
+                andMore: "... and so much more!",
+                choosePackage: "Choose Your Package",
+                basic: "BASIC",
+                popular: "🔥 MOST POPULAR",
+                bestValue: "BEST VALUE!",
+                jar1: "1 Jar",
+                jar3: "3 Jars",
+                jar6: "6 Jars",
+                perJar: "Jar",
+                shipping: "shipping",
+                freeShipping: "FREE Shipping",
+                buy1: "BUY 1 JAR",
+                buy3: "BUY 3 JARS",
+                buy6: "BUY 6 JARS",
+                guarantee: "GUARANTEE",
+                year: "YEAR",
+                moneyBack: "Unconditional Money Back Guarantee",
+                basedOn: "Based on over 10,000 reviews",
+                reviewsTitle: "Reviews From Verified Customers",
+                floatingCta: "SECURE OFFER",
+                allRights: "All Rights Reserved",
+                disclaimer: "Legal Disclaimer:"
+            },
+            es: {
+                urgencyText: "⚡ ¡OFERTA ESPECIAL TERMINA PRONTO! ⚡",
+                timerText: "⏰ ¡Descuento de hasta 72% aplicado en esta página!",
+                discountText: "SE HA APLICADO TU DESCUENTO DE HASTA 72%",
+                ctaText: "PRUEBA CAVIARGAN AHORA",
+                clickAnywhere: "¡Toca en cualquier lugar para comprar!",
+                benefit1: "PUEDE AUMENTAR LA PRODUCCIÓN DE COLÁGENO",
+                benefit2: "PUEDE PROTEGER CONTRA EL MEDIO AMBIENTE",
+                benefit3: "PUEDE EQUILIBRAR LA HIDRATACIÓN PERFECTA",
+                benefit4: "PUEDE RESTAURAR LA ELASTICIDAD",
+                benefit5: "RICO EN ANTIOXIDANTES",
+                noSubscription: "Esta es una compra única. Esto no es una suscripción.",
+                trust1: "✓ Hecho en EE.UU.",
+                trust2: "✓ Calificación A+ BBB",
+                trust3: "✓ Más de 10,000 reseñas",
+                trust4: "✓ Garantía de 1 año",
+                trust5: "✓ Cruelty-Free",
+                verified: "✓ Compradora Verificada",
+                testimonialTitle: "¡Producto MARAVILLOSO con resultados rápidos!",
+                needsTitle: "Tus Necesidades de Belleza",
+                needsSubtitle: "Combinadas en un Solo Producto",
+                canHandle: "La crema CaviArgan puede cuidar todo:",
+                wrinkles: "Arrugas",
+                darkCircles: "Ojeras",
+                neckLines: "Líneas del Cuello",
+                ageSpots: "Manchas de Edad",
+                dryness: "Resequedad",
+                crepeySkin: "Piel Crepé",
+                andMore: "... ¡y mucho más!",
+                choosePackage: "Elige Tu Paquete",
+                basic: "BÁSICO",
+                popular: "🔥 MÁS POPULAR",
+                bestValue: "¡MEJOR VALOR!",
+                jar1: "1 Frasco",
+                jar3: "3 Frascos",
+                jar6: "6 Frascos",
+                perJar: "Frasco",
+                shipping: "envío",
+                freeShipping: "Envío GRATIS",
+                buy1: "COMPRAR 1 FRASCO",
+                buy3: "COMPRAR 3 FRASCOS",
+                buy6: "COMPRAR 6 FRASCOS",
+                guarantee: "GARANTÍA",
+                year: "AÑO",
+                moneyBack: "Garantía Incondicional de Devolución del Dinero",
+                basedOn: "Basado en más de 10,000 reseñas",
+                reviewsTitle: "Reseñas de Clientes Verificados",
+                floatingCta: "ASEGURAR OFERTA",
+                allRights: "Todos los Derechos Reservados",
+                disclaimer: "Aviso Legal:"
+            },
+            fr: {
+                urgencyText: "⚡ L'OFFRE SPÉCIALE SE TERMINE BIENTÔT! ⚡",
+                timerText: "⏰ Jusqu'à 72% de réduction appliquée sur cette page!",
+                discountText: "VOTRE RÉDUCTION JUSQU'À 72% A ÉTÉ APPLIQUÉE",
+                ctaText: "ESSAYEZ CAVIARGAN MAINTENANT",
+                clickAnywhere: "Cliquez n'importe où pour acheter!",
+                benefit1: "PEUT AUGMENTER LA PRODUCTION DE COLLAGÈNE",
+                benefit2: "PEUT PROTÉGER CONTRE L'ENVIRONNEMENT",
+                benefit3: "PEUT ÉQUILIBRER L'HYDRATATION PARFAITE",
+                benefit4: "PEUT RESTAURER L'ÉLASTICITÉ",
+                benefit5: "RICHE EN ANTIOXYDANTS",
+                noSubscription: "Il s'agit d'une commande unique. Ce n'est pas un abonnement.",
+                trust1: "✓ Fabriqué aux États-Unis",
+                trust2: "✓ Note A+ BBB",
+                trust3: "✓ Plus de 10 000 avis",
+                trust4: "✓ Garantie d'1 an",
+                trust5: "✓ Sans cruauté",
+                verified: "✓ Acheteur Vérifié",
+                testimonialTitle: "Produit MERVEILLEUX avec des résultats rapides!!",
+                needsTitle: "Vos Besoins en Beauté",
+                needsSubtitle: "Combinés en un Seul Produit",
+                canHandle: "La crème CaviArgan peut tout gérer:",
+                wrinkles: "Rides",
+                darkCircles: "Cernes",
+                neckLines: "Lignes du Cou",
+                ageSpots: "Taches de Vieillesse",
+                dryness: "Sécheresse",
+                crepeySkin: "Peau Crêpée",
+                andMore: "... et bien plus encore!",
+                choosePackage: "Choisissez Votre Pack",
+                basic: "BASIQUE",
+                popular: "🔥 LE PLUS POPULAIRE",
+                bestValue: "MEILLEURE VALEUR!",
+                jar1: "1 Pot",
+                jar3: "3 Pots",
+                jar6: "6 Pots",
+                perJar: "Pot",
+                shipping: "expédition",
+                freeShipping: "Livraison GRATUITE",
+                buy1: "ACHETER 1 POT",
+                buy3: "ACHETER 3 POTS",
+                buy6: "ACHETER 6 POTS",
+                guarantee: "GARANTIE",
+                year: "AN",
+                moneyBack: "Garantie Inconditionnelle de Remboursement",
+                basedOn: "Basé sur plus de 10 000 avis",
+                reviewsTitle: "Avis de Clients Vérifiés",
+                floatingCta: "SÉCURISER L'OFFRE",
+                allRights: "Tous Droits Réservés",
+                disclaimer: "Avertissement Légal:"
+            }
+        };
+
+        // Detect user's language
+        function detectLanguage() {
+            const browserLang = navigator.language || navigator.userLanguage;
+            const langCode = browserLang.split('-')[0];
+            return translations[langCode] ? langCode : 'en';
+        }
+
+        // Apply translations
+        function applyTranslations(lang) {
+            const t = translations[lang];
+            
+            // Direct ID translations
+            Object.keys(t).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = t[key];
+                }
+            });
+
+            // Data-translate attributes
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if (t[key]) {
+                    el.textContent = t[key];
+                }
+            });
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            const userLang = detectLanguage();
+            applyTranslations(userLang);
+            
+            // Hide click indicator after 5 seconds
+            setTimeout(() => {
+                const indicator = document.getElementById('clickIndicator');
+                if (indicator) {
+                    indicator.style.opacity = '0';
+                    setTimeout(() => indicator.style.display = 'none', 500);
+                }
+            }, 5000);
+        });
+
+        // Analytics tracking (optional)
+        function trackClick() {
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'click', {
+                    'event_category': 'CTA',
+                    'event_label': 'Page Click'
+                });
+            }
+        }
+    </script>
+</body>
+</html>
